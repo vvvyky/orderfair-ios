@@ -1,0 +1,40 @@
+# XcodeGen 工程描述：在 macOS 上执行 `xcodegen generate` 即生成 OrderFair.xcodeproj
+# 目标设备：iPad 4（A6X / armv7 / iOS 10.3.3）与 iPhone（iOS 10+）
+name: OrderFair
+options:
+  bundleIdPrefix: com.brand
+  deploymentTarget:
+    iOS: "10.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    ENABLE_BITCODE: NO
+    CLANG_ENABLE_MODULES: YES
+targets:
+  OrderFair:
+    type: application
+    platform: iOS
+    deploymentTarget: "10.0"
+    sources:
+      - path: 源码
+      - path: 源码/logo.png
+        buildPhase: resources
+      - path: LaunchScreen.storyboard
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_NAME: OrderFair
+        PRODUCT_BUNDLE_IDENTIFIER: com.brand.orderfair
+        INFOPLIST_FILE: Info.plist
+        # 1,2 = 同时支持 iPhone 与 iPad
+        TARGETED_DEVICE_FAMILY: "1,2"
+        MARKETING_VERSION: "14.06.0"
+        CURRENT_PROJECT_VERSION: "1406"
+        IPHONEOS_DEPLOYMENT_TARGET: "10.0"
+        ARCHS: "armv7 arm64"
+        VALID_ARCHS: "armv7 arm64"
+        ONLY_ACTIVE_ARCH: NO
+        CODE_SIGN_STYLE: Manual
+        # 企业证书（In-House）签名时填写，例如：
+        # CODE_SIGN_IDENTITY: "iPhone Distribution: Your Company Co., Ltd."
+        # PROVISIONING_PROFILE_SPECIFIER: "OrderFair InHouse"
